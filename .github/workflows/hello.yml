@@ -47,4 +47,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Print summary
-        run: ehco "All checks passed!"
+        run: echo "All checks passed!"
