@@ -1,9 +1,14 @@
 name: Hello Workflow
 
+# trigger
 on:
+  # push를 해야만 사용 가능
   push:
     branches:
       - main
+  # 수동 트리거
+  workflow_dispatch:
+
 
 permissions:
   contents: read
@@ -14,3 +19,12 @@ jobs:
     steps:
       - name: Print greeting
         run: echo "Hello from GitHub Actions!"
+  chekcout:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: List files
+        run: |
+          echo "Hello from GitHub Actions!"
+          ls la
